@@ -1,0 +1,33 @@
+reservations = []
+
+def reserve_ticket():
+    name = input("Enter passenger name: ")
+    destination = input("Enter destination: ")
+    reservations.append({"name": name, "destination": destination})
+    print("Ticket reserved successfully")
+
+def view_reservations():
+    if not reservations:
+        print("No reservations found")
+    else:
+        for res in reservations:
+            print(res["name"], "-", res["destination"])
+
+def main():
+    while True:
+        print("1. Reserve Ticket")
+        print("2. View Reservations")
+        print("3. Exit")
+
+        choice = input("Choose option: ")
+
+        if choice == "1":
+            reserve_ticket()
+        elif choice == "2":
+            view_reservations()
+        elif choice == "3":
+            break
+        else:
+            print("Invalid option")
+
+main()
